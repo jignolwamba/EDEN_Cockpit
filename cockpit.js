@@ -73,8 +73,12 @@ boutonReinitialiser.addEventListener("click", () => {
 
 // Exercice 8 — Activer uniquement Radio et Radar.
 
-const element = document.querySelectorAll(".commande");
-const result = element.getAttribute("aria-label");
+const btnliaison = document.querySelector("#liaison");
+const classlisason = document.querySelectorAll(".liaison-sol");
+console.log(classlisason);
 
-console.log(result(0, 2));
-console.log(result);
+btnliaison.addEventListener("click", () => {
+  classlisason.forEach((bouton) => {
+    bouton.classList.toggle("allume");
+  });
+});
