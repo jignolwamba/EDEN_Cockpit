@@ -1,6 +1,3 @@
-// Fourni pour l'atelier. Ce fichier traduit les classes du DOM en
-// libellés accessibles, compteur et autorisation de décoller.
-// Les actions des commandes sont à programmer dans cockpit.js.
 (() => {
   const contact = document.querySelector("#contact");
   const scene = document.querySelector("#scene");
@@ -28,14 +25,20 @@
     etaitEnVol = enVol;
 
     contact.setAttribute("aria-pressed", String(alimente));
-    document.querySelector("#statut-contact").textContent = alimente ? "Alimentation établie" : "Alimentation coupée";
+    document.querySelector("#statut-contact").textContent = alimente
+      ? "Alimentation établie"
+      : "Alimentation coupée";
     commandes.forEach((commande) => {
       const active = commande.classList.contains("allume");
       commande.setAttribute("aria-pressed", String(active));
-      commande.querySelector(".etat").textContent = active ? "Actif" : "Inactif";
+      commande.querySelector(".etat").textContent = active
+        ? "Actif"
+        : "Inactif";
       commande.disabled = enVol;
     });
-    actionsGroupes.forEach((bouton) => { bouton.disabled = enVol; });
+    actionsGroupes.forEach((bouton) => {
+      bouton.disabled = enVol;
+    });
     contact.disabled = enVol;
     decollage.disabled = !pret || enVol;
     document.querySelector("#compteur").textContent = nombreActifs + " / 6";
@@ -44,10 +47,15 @@
     decollage.textContent = enVol ? "Fusée lancée" : "Décollage";
 
     if (enVol) {
-      message.textContent = volTermine ? "Décollage confirmé. Mission accomplie !" : "Décollage en cours…";
-      detail.textContent = "Réinitialise le cockpit pour préparer un nouveau départ.";
+      message.textContent = volTermine
+        ? "Décollage confirmé. Mission accomplie !"
+        : "Décollage en cours…";
+      detail.textContent =
+        "Réinitialise le cockpit pour préparer un nouveau départ.";
       etatVol.textContent = volTermine ? "EN VOL" : "DÉCOLLAGE";
-      position.textContent = volTermine ? "Plateforme libérée" : "La fusée s’élève";
+      position.textContent = volTermine
+        ? "Plateforme libérée"
+        : "La fusée s’élève";
       fusee.setAttribute("aria-label", "Fusée en vol");
       return;
     }
@@ -61,21 +69,36 @@
     } else {
       const manquants = commandes.length - nombreActifs;
       message.textContent = !alimente
-        ? (manquants === 0 ? "Les systèmes sont actifs. Mets le contact." : "Contact et " + manquants + " système" + (manquants > 1 ? "s" : "") + " à activer.")
-        : manquants + " système" + (manquants > 1 ? "s" : "") + " à activer avant le départ.";
-      detail.textContent = "Tu peux activer chaque système ou un groupe entier.";
+        ? manquants === 0
+          ? "Les systèmes sont actifs. Mets le contact."
+          : "Contact et " +
+            manquants +
+            " système" +
+            (manquants > 1 ? "s" : "") +
+            " à activer."
+        : manquants +
+          " système" +
+          (manquants > 1 ? "s" : "") +
+          " à activer avant le départ.";
+      detail.textContent =
+        "Tu peux activer chaque système ou un groupe entier.";
     }
   }
 
   // La remontée du clic permet de lire les classes après l'action de l'élève.
   document.addEventListener("click", actualiser);
   fusee.addEventListener("animationend", (event) => {
-    if (event.animationName !== "ascension" || !scene.classList.contains("en-vol")) return;
+    if (
+      event.animationName !== "ascension" ||
+      !scene.classList.contains("en-vol")
+    )
+      return;
     volTermine = true;
     actualiser();
   });
   mouvementReduit.addEventListener("change", () => {
-    if (scene.classList.contains("en-vol") && mouvementReduit.matches) volTermine = true;
+    if (scene.classList.contains("en-vol") && mouvementReduit.matches)
+      volTermine = true;
     actualiser();
   });
   actualiser();
